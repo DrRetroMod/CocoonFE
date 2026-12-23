@@ -437,6 +437,14 @@ emulators:
       - { at: "{data}", has: GameData }
     fresh: wait
 
+  gopher64:
+    name: Gopher64
+    apps: [io.github.gopher64.gopher64]
+    layout: { n64: gopher64 }
+    roots:
+      - { at: "{data}/data", has: states }
+    fresh: create
+
   flycast:
     name: Flycast
     apps: [com.flycast.emulator]
