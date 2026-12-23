@@ -9,6 +9,7 @@ platforms:
   psp: psp
   pspminis: psp
   psvita: psvita
+  ps3: ps3
   gb: gb
   gbc: gbc
   gba: gba
@@ -22,6 +23,7 @@ platforms:
   gc: gamecube
   wii: wii
   wiiware: wii
+  wiiu: wiiu
   switch: switch
   genesis: genesis
   sega32x: 32x
@@ -62,11 +64,10 @@ emulators:
         mupen64plus_next_gles3: mupen64plus_next
         genesis_plus_gx_wide: genesis_plus_gx
       off:
-        - dolphin
+        - azahar
         - citra
         - citra2018
         - citra_canary
-        - ppsspp
         - pcsx2
         - play
         - flycast
@@ -99,6 +100,7 @@ emulators:
       folders:
         bsnes: bsnes
         desmume: DeSmuME
+        dolphin: dolphin-emu
         dosbox_pure: DOSBox-pure
         fbneo: FinalBurn Neo
         fceumm: FCEUmm
@@ -129,6 +131,7 @@ emulators:
         parallel_n64: ParaLLEl N64
         pcsx_rearmed: PCSX-ReARMed
         picodrive: PicoDrive
+        ppsspp: PPSSPP
         pokemini: PokeMini
         quicknes: QuickNES
         same_cdi: SAME_CDI
@@ -150,6 +153,8 @@ emulators:
       - org.azahar_emu.azahar.debug
       - io.github.azahar_emu.azahar
       - io.github.azahar_emu.azahar.debug
+      - io.github.azaharplus.android
+      - io.github.rfandango.azahar
     layout: { n3ds: azahar }
     roots:
       - { at: "{volume}/Azahar", has: [nand, sysdata] }
@@ -231,6 +236,14 @@ emulators:
       - { at: "{volume}/dolphin-mmjr", has: Config }
     fresh: create
 
+  cemu:
+    name: Cemu
+    apps: [info.cemu.cemu, info.cemu.cemu.debug]
+    layout: { wiiu: cemu }
+    roots:
+      - { at: "{data}", has: data/hash.txt }
+    fresh: wait
+
   ppsspp:
     name: PPSSPP
     apps: [org.ppsspp.ppsspp, org.ppsspp.ppssppgold, org.ppsspp.ppsspplegacy, org.ppsspp.ppssppduo]
@@ -244,7 +257,7 @@ emulators:
 
   aethersx2:
     name: AetherSX2 and NetherSX2
-    apps: [xyz.aethersx2.android, xyz.aethersx2.custom, xyz.aethersx2.tturnip]
+    apps: [xyz.aethersx2.android, xyz.aethersx2.custom, xyz.aethersx2.tturnip, xyz.aethersx2.cturnip]
     layout: { ps2: pcsx2_standalone }
     roots:
       - { at: "{data}", has: [PCSX2-Android.ini, memcards] }
@@ -295,6 +308,14 @@ emulators:
       folder: { section: MemoryCards, key: Directory, name: memcards }
     fresh: create
 
+  armsx1:
+    name: ARMSX1
+    apps: [com.nanodata.armsx]
+    layout: { psx: armsx1 }
+    roots:
+      - { at: "{data}", has: resources }
+    fresh: wait
+
   melonds:
     name: melonDS
     apps:
@@ -340,7 +361,7 @@ emulators:
   pokedaisy:
     name: PokeDaisy
     apps: [com.pokedaisy.app]
-    layout: { gb: mgba_standalone, gbc: mgba_standalone, gba: mgba_standalone }
+    layout: { gb: mgba_standalone, gbc: mgba_standalone, gba: mgba_standalone, nds: melonds }
     roots:
       - "{data}/saves"
       - "{volume}/PokeDaisy/saves"
@@ -353,6 +374,7 @@ emulators:
       - dev.eden.eden_emulator.nightly
       - dev.legacy.eden_emulator
       - dev.legacy.eden_emulator.nightly
+      - dev.igawa6.edenduo
     layout: { switch: eden }
     roots:
       - { at: "{data}", has: nand }
@@ -386,6 +408,22 @@ emulators:
       - { at: "{data}/vita", has: ux0 }
       - { at: "{data}", has: ux0 }
     fresh: create
+
+  aps3e:
+    name: aPS3e
+    apps: [aenu.aps3e, aenu.aps3e.premium]
+    layout: { ps3: aps3e }
+    roots:
+      - { at: "{data}/aps3e/config", has: config.yml }
+    fresh: wait
+
+  armsx3:
+    name: ARMSX3
+    apps: [com.armsx3, com.armsx3.play]
+    layout: { ps3: armsx3 }
+    roots:
+      - { at: "{data}/config", has: dev_flash }
+    fresh: wait
 
   m64plus_fz:
     name: M64Plus FZ
