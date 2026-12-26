@@ -169,6 +169,8 @@ emulators:
     apps: [io.github.lime3ds.android]
     layout: { n3ds: lime3ds }
     roots:
+      - { at: "{volume}/Azahar", has: [nand, sysdata] }
+      - { at: "{volume}/azahar-emu", has: [nand, sysdata] }
       - { at: "{volume}/Lime3DS", has: [nand, sysdata] }
       - { at: "{volume}/lime3ds-emu", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
@@ -195,8 +197,8 @@ emulators:
     name: Citra MMJ
     apps: [org.citra.emu]
     roots:
-      - { at: "{volume}/citra-emu", has: [nand, sysdata] }
       - { at: "{data}/citra-emu", has: [nand, sysdata] }
+      - { at: "{volume}/citra-emu", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
 
   mandarine:
@@ -205,15 +207,17 @@ emulators:
     apps: [io.github.mandarine3ds.mandarine, io.github.ptyfyre.mandarine.neo]
     roots:
       - { at: "{volume}/Mandarine", has: [nand, sysdata] }
-      - { at: "{volume}/citra-emu", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
+    fresh: wait
 
   borked3ds:
     like: citra
     name: Borked3DS
     apps: [io.github.borked3ds.android]
     roots:
+      - { at: "{volume}/Borked3DS", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
+    fresh: wait
 
   dolphin:
     name: Dolphin
@@ -357,7 +361,7 @@ emulators:
   pokedaisy:
     name: PokeDaisy
     apps: [com.pokedaisy.app]
-    layout: { gb: mgba_standalone, gbc: mgba_standalone, gba: mgba_standalone, nds: melonds }
+    layout: { gb: mgba_standalone, gbc: mgba_standalone, gba: mgba_standalone }
     roots:
       - "{data}/saves"
       - "{volume}/PokeDaisy/saves"
@@ -400,10 +404,10 @@ emulators:
     apps: [org.vita3k.emulator, org.vita3k.emulator.ikhoeyZX, org.vita3kplus.emulator]
     layout: { psvita: vita3k }
     roots:
-      - { at: "{data}/VITA", has: ux0 }
       - { at: "{data}/vita", has: ux0 }
+      - { at: "{data}/VITA", has: ux0 }
       - { at: "{data}", has: ux0 }
-    fresh: create
+    fresh: wait
 
   aps3e:
     name: aPS3e
