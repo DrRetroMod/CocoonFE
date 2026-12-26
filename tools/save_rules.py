@@ -20,8 +20,8 @@ MAX_SETTLE_SECONDS = 30
 MAX_LIKE_DEPTH = 8
 
 TOP_KEYS = {"format", "folders", "platforms", "emulators"}
-ENTRY_KEYS = {"name", "apps", "like", "layout", "find", "config", "roots", "fresh", "checked", "cores", "pick",
-              "settings", "profile", "keeps", "mirror", "claim", "settle", "heartbeat"}
+ENTRY_KEYS = {"name", "apps", "like", "layout", "find", "config", "roots", "fresh", "cores", "pick", "settings",
+              "profile", "keeps", "mirror", "claim", "settle", "heartbeat"}
 CORE_KEYS = {"same", "srm", "folders", "off"}
 SETTINGS_KEYS = {"file", "json", "options", "must", "needs", "under", "folder", "unset"}
 PROFILE_KEYS = {"file", "section", "key"}
@@ -29,7 +29,6 @@ CHOICES = {
     "find": {"folders", "retroarch", "beside_rom"},
     "fresh": {"create", "wait"},
     "pick": {"first", "newest"},
-    "checked": {"true", "false"},
     "mirror": {"true", "false"},
     "claim": {"session"},
 }
@@ -155,7 +154,7 @@ def resolve(eid, raw, found, where):
     for i, link in enumerate(reversed(chain)):
         if i:
             # What makes an entry itself is never copied.
-            for key in ("name", "apps", "checked"):
+            for key in ("name", "apps"):
                 merged.pop(key, None)
         merged.update({k: v for k, v in raw[link].items() if k != "like"})
     return merged

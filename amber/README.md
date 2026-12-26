@@ -21,7 +21,7 @@ A path starts with `{volume}` or `{data}` and has no `..` in it.
 |---|---|
 | `name` | The emulator's name as players see it |
 | `apps` | Its Android packages. A package can be in one entry only |
-| `like` | The id of another entry, to copy its fields. `name`, `apps` and `checked` are not copied |
+| `like` | The id of another entry, to copy its fields. `name` and `apps` are not copied |
 | `layout` | Sigil's layout for each platform, `{ nds: melonds }`. The entry then covers those platforms only. `core` for RetroArch |
 | `find` | `folders`: use the first of `roots` that exists. This is the default. `beside_rom`: use the folder the game is in. `retroarch`: read `retroarch.cfg` |
 | `roots` | Folders to look in, best first. A path, or `{ at: path, has: name }` |
@@ -36,9 +36,6 @@ A path starts with `{volume}` or `{data}` and has no `..` in it.
 | `profile` | `{ file, section, key }`: where the emulator notes its active user |
 | `config` | RetroArch only. Where `retroarch.cfg` may be |
 | `cores` | RetroArch only |
-| `checked` | `true` once someone has watched the emulator load a save Amber downloaded. Say the device, emulator version and date in the commit |
-
-An entry without `checked: true` syncs only for players who turn on "Sync unchecked emulators".
 
 ## Examples
 
@@ -48,7 +45,6 @@ An entry without `checked: true` syncs only for players who turn on "Sync unchec
 pizzaboy_ds:
   name: Pizza Boy Double Slice
   apps: [com.pizzaemulators.pbds]
-  checked: true
   layout: { nds: melonds }
   roots:
     - "{data}/save"
@@ -93,7 +89,6 @@ thread3d:
   like: azahar
   name: Thread3D
   apps: [org.thread3d.app]
-  checked: true
   roots:
     - { at: "{volume}/Thread3D", has: [nand, sysdata] }
     - { at: "{data}", has: [nand, sysdata] }

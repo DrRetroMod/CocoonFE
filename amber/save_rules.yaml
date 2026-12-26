@@ -177,7 +177,6 @@ emulators:
     like: azahar
     name: Thread3D
     apps: [org.thread3d.app]
-    checked: true
     roots:
       - { at: "{volume}/Thread3D", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
@@ -334,7 +333,6 @@ emulators:
   pizzaboy_ds:
     name: Pizza Boy Double Slice
     apps: [com.pizzaemulators.pbds]
-    checked: true
     layout: { nds: melonds }
     roots:
       - "{data}/save"
@@ -343,7 +341,6 @@ emulators:
   pizzaboy_c_pro:
     name: Pizza Boy C Pro
     apps: [it.dbtecno.pizzaboypro]
-    checked: false
     layout: { gb: mgba_standalone, gbc: mgba_standalone }
     roots:
       - "{data}/pizzaboy/save"
@@ -352,7 +349,6 @@ emulators:
   pizzaboy_a_pro:
     name: Pizza Boy A Pro
     apps: [it.dbtecno.pizzaboygbapro]
-    checked: false
     layout: { gba: mgba_standalone }
     roots:
       - "{data}/save"
