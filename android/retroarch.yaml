@@ -1,7 +1,7 @@
 builds:
-  ra64: { app: com.retroarch.aarch64, name: RetroArch (64 bits) }
-  ra32: { app: com.retroarch.ra32, name: RetroArch (32 bits) }
-  ra: { app: com.retroarch, name: RetroArch }
+  ra64: { app: com.retroarch.aarch64, name: RA64 }
+  ra32: { app: com.retroarch.ra32, name: RA32 }
+  ra: { app: com.retroarch, name: RA }
 activity: com.retroarch.browser.retroactivity.RetroActivityFuture
 
 launches:

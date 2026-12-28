@@ -123,7 +123,7 @@ players:
     files: [3ds, 3dsx, app, axf, cci, cxi, elf]
     flags: [clear-task, clear-top]
 
-  - name: RetroArch (64 bits) - azahar
+  - name: RA64 - azahar
     id: 3ds.ra64.azahar
     app: com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture
     game: { extra: ROM }
