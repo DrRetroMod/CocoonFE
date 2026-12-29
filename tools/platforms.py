@@ -143,7 +143,7 @@ def retroarch_players(item, prefix, platform_cores, retroarch):
             lines += [FLAGS[f] for f in s.get("flags", retroarch["launches"][s["launch"]]["flags"])]
             players.append({
                 "id": f"{prefix}.{build}.{s['id']}",
-                "name": f"{about['name']} - {s['name']}",
+                "name": f"{s['name']} ({about['name']})",
                 "acceptedFilenameRegex": files_regex(s["files"]),
                 "amStartArguments": "\n".join(lines),
             })
