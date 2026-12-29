@@ -7,11 +7,11 @@
   "amber": {
     "save_rules": [
       {
-        "format": 1,
-        "revision": 2,
+        "format": 2,
+        "revision": 1,
         "file": "amber/save_rules.yaml",
-        "size": 10925,
-        "sha256": "2d6987037755d426f200890ea7d125f69174a43217b014dca28c4a53f2a4c36a"
+        "size": 12338,
+        "sha256": "104fdade0bdac575890973cd71407a260b5ce229bfe43b85a42424522443533e"
       }
     ]
   }
