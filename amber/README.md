@@ -2,6 +2,8 @@
 
 `save_rules.yaml` tells Amber where each emulator keeps its saves. Run `python3 tools/check.py` before opening a pull request. A merged change reaches Cocoon in about a day.
 
+`save_rules_1.yaml` is the same list for Cocoon 3.2 RC1 to RC3, which cannot read `systems`. Leave it as it is.
+
 Every value is text. Put paths in quotes.
 
 ## Paths
@@ -32,6 +34,7 @@ A path starts with `{volume}` or `{data}` and has no `..` in it.
 | `settle` | Seconds, 1 to 30. A save written this soon before the player left is uploaded later |
 | `heartbeat` | Files the emulator rewrites in every session |
 | `keeps` | Files a download never deletes. `*` is part of a name, `**` is any folders |
+| `systems` | For a platform in `layout`, its own `find`, `roots`, `mirror`, `fresh`, `pick` or `keeps`. A field left out is the entry's |
 | `settings` | The emulator's settings file |
 | `profile` | `{ file, section, key }`: where the emulator notes its active user |
 | `config` | RetroArch only. Where `retroarch.cfg` may be |
@@ -81,6 +84,25 @@ melonds:
 ```
 
 melonDS saves next to the game file, or in its own folder, and no setting Amber can read says which. `mirror: true` keeps both copies the same, so the emulator finds the save either way.
+
+### A different folder for some systems
+
+```yaml
+pokedaisy:
+  layout: { gba: mgba_standalone, nds: melonds, n3ds: azahar }
+  roots:
+    - "{data}/saves"
+  fresh: create
+  systems:
+    nds:
+      find: beside_rom
+      mirror: true
+    n3ds:
+      roots:
+        - "{data}/n3ds"
+```
+
+PokeDaisy keeps Game Boy Advance saves in `{data}/saves`. It looks for a DS save next to the game first and in `{data}/saves` after that, so `nds` changes `find` and `mirror` and still uses the entry's `roots`. 3DS saves are in a folder of their own, so `n3ds` has other `roots`. `fresh: create` counts for all three.
 
 ### Copying an entry
 

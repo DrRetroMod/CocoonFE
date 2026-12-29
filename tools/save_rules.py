@@ -1,4 +1,4 @@
-"""Amber's save rules, amber/save_rules.yaml: where each emulator keeps its saves.
+"""Amber's save rules, amber/save_rules*.yaml: where each emulator keeps its saves.
 
 Cocoon reads the file as text only (3 is "3", true is "true"), so it is loaded the same way here.
 These checks catch the usual editing mistakes; Cocoon's own reader has the final say.
@@ -12,9 +12,9 @@ import subprocess
 from platforms import ROOT, TOOLS
 
 # The rules files published with the catalogue, one per format, relative to the repository root.
-FILES = ["amber/save_rules.yaml"]
+FILES = ["amber/save_rules.yaml", "amber/save_rules_1.yaml"]
 
-FORMAT = 1
+FORMATS = {1, 2}
 MAX_CHARS = 256 * 1024
 MAX_SETTLE_SECONDS = 30
 MAX_LIKE_DEPTH = 8
@@ -22,6 +22,9 @@ MAX_LIKE_DEPTH = 8
 TOP_KEYS = {"format", "folders", "platforms", "emulators"}
 ENTRY_KEYS = {"name", "apps", "like", "layout", "find", "config", "roots", "fresh", "cores", "pick", "settings",
               "profile", "keeps", "mirror", "claim", "settle", "heartbeat"}
+# The fields a format added. An older file can't have them, since the Cocoon versions reading it refuse them.
+NEW_KEYS = {2: {"systems"}}
+SYSTEM_KEYS = {"find", "roots", "mirror", "fresh", "pick", "keeps"}
 CORE_KEYS = {"same", "srm", "folders", "off"}
 SETTINGS_KEYS = {"file", "json", "options", "must", "needs", "under", "folder", "unset"}
 PROFILE_KEYS = {"file", "section", "key"}
@@ -82,9 +85,12 @@ def problems(path):
     for key in doc:
         if key not in TOP_KEYS:
             found.append(f"{name}: unknown field {key}")
-    if doc.get("format") != str(FORMAT):
-        found.append(f"{name}: format is {doc.get('format')}, this check knows format {FORMAT}")
+    number = file_format(doc)
+    if number not in FORMATS:
+        known = " and ".join(str(f) for f in sorted(FORMATS))
+        found.append(f"{name}: format is {doc.get('format')}, this check knows formats {known}")
         return found
+    entry_keys = ENTRY_KEYS.union(*(keys for since, keys in NEW_KEYS.items() if since <= number))
 
     def mapping(key):
         value = doc.get(key)
@@ -121,12 +127,13 @@ def problems(path):
             found.append(f"{where}: expected a mapping")
             continue
         for key in own:
-            if key not in ENTRY_KEYS:
+            if key not in entry_keys:
                 found.append(f"{where}: unknown field {key}")
         entry = resolve(eid, raw, found, where)
         if entry is None:
             continue
         check_entry(where, entry, folders, platforms, found)
+        check_systems(where, entry, folders, platforms, found)
         for app in texts(entry.get("apps")) or []:
             if app in owner:
                 found.append(f"{where}: {app} is already listed under {owner[app]}")
@@ -188,6 +195,34 @@ def settings_file(pattern, folders):
 def inside(path):
     """A path that stays inside the save root."""
     return path.strip() and not path.startswith("/") and all(part not in ("..", "") for part in path.split("/"))
+
+
+def check_systems(where, entry, folders, platforms, found):
+    """Each system under systems: is checked as the whole entry with the system's fields in place of its own."""
+    systems = entry.get("systems")
+    if systems is None:
+        return
+    if not isinstance(systems, dict):
+        found.append(f"{where}: systems pairs a platform with its own fields")
+        return
+    layout = entry.get("layout")
+    for platform, fields in systems.items():
+        if platform not in platforms:
+            found.append(f"{where}: systems names platform {platform}, which platforms: does not list")
+        elif isinstance(layout, dict) and platform not in layout:
+            found.append(f"{where}: systems names platform {platform}, which layout: does not cover")
+        if not isinstance(fields, dict):
+            found.append(f"{where} > systems > {platform}: expected a mapping")
+            continue
+        for key in fields:
+            if key not in SYSTEM_KEYS:
+                found.append(f"{where} > systems > {platform}: unknown field {key}")
+        own = []
+        check_entry(f"{where} > systems > {platform}", {**entry, **fields}, folders, platforms, own)
+        before = []
+        check_entry(f"{where} > systems > {platform}", entry, folders, platforms, before)
+        # What is wrong with the entry itself has been said once already.
+        found.extend(problem for problem in own if problem not in before)
 
 
 def check_entry(where, entry, folders, platforms, found):

@@ -1,4 +1,4 @@
-format: 1
+format: 2
 
 folders:
   data: "{volume}/Android/data/{app}/files"
@@ -361,11 +361,23 @@ emulators:
   pokedaisy:
     name: PokeDaisy
     apps: [com.pokedaisy.app]
-    layout: { gb: mgba_standalone, gbc: mgba_standalone, gba: mgba_standalone }
+    layout: { gb: mgba_standalone, gbc: mgba_standalone, gba: mgba_standalone, nds: melonds, n3ds: azahar }
     roots:
       - "{data}/saves"
       - "{volume}/PokeDaisy/saves"
     fresh: create
+    systems:
+      nds:
+        find: beside_rom
+        mirror: true
+        roots:
+          - "{data}/saves"
+          - "{volume}/PokeDaisy/saves"
+          - "{data}/roms"
+      n3ds:
+        roots:
+          - "{data}/n3ds"
+        keeps: ["sdmc/**/title/*/*/data/*.metadata"]
 
   eden:
     name: Eden
