@@ -1,4 +1,4 @@
-format: 1
+format: 2
 
 folders:
   data: "{volume}/Android/data/{app}/files"
@@ -9,6 +9,7 @@ platforms:
   psp: psp
   pspminis: psp
   psvita: psvita
+  ps3: ps3
   gb: gb
   gbc: gbc
   gba: gba
@@ -22,6 +23,7 @@ platforms:
   gc: gamecube
   wii: wii
   wiiware: wii
+  wiiu: wiiu
   switch: switch
   genesis: genesis
   sega32x: 32x
@@ -62,11 +64,10 @@ emulators:
         mupen64plus_next_gles3: mupen64plus_next
         genesis_plus_gx_wide: genesis_plus_gx
       off:
-        - dolphin
+        - azahar
         - citra
         - citra2018
         - citra_canary
-        - ppsspp
         - pcsx2
         - play
         - flycast
@@ -99,6 +100,7 @@ emulators:
       folders:
         bsnes: bsnes
         desmume: DeSmuME
+        dolphin: dolphin-emu
         dosbox_pure: DOSBox-pure
         fbneo: FinalBurn Neo
         fceumm: FCEUmm
@@ -129,6 +131,7 @@ emulators:
         parallel_n64: ParaLLEl N64
         pcsx_rearmed: PCSX-ReARMed
         picodrive: PicoDrive
+        ppsspp: PPSSPP
         pokemini: PokeMini
         quicknes: QuickNES
         same_cdi: SAME_CDI
@@ -150,6 +153,8 @@ emulators:
       - org.azahar_emu.azahar.debug
       - io.github.azahar_emu.azahar
       - io.github.azahar_emu.azahar.debug
+      - io.github.azaharplus.android
+      - io.github.rfandango.azahar
     layout: { n3ds: azahar }
     roots:
       - { at: "{volume}/Azahar", has: [nand, sysdata] }
@@ -164,6 +169,8 @@ emulators:
     apps: [io.github.lime3ds.android]
     layout: { n3ds: lime3ds }
     roots:
+      - { at: "{volume}/Azahar", has: [nand, sysdata] }
+      - { at: "{volume}/azahar-emu", has: [nand, sysdata] }
       - { at: "{volume}/Lime3DS", has: [nand, sysdata] }
       - { at: "{volume}/lime3ds-emu", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
@@ -172,7 +179,6 @@ emulators:
     like: azahar
     name: Thread3D
     apps: [org.thread3d.app]
-    checked: true
     roots:
       - { at: "{volume}/Thread3D", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
@@ -191,8 +197,8 @@ emulators:
     name: Citra MMJ
     apps: [org.citra.emu]
     roots:
-      - { at: "{volume}/citra-emu", has: [nand, sysdata] }
       - { at: "{data}/citra-emu", has: [nand, sysdata] }
+      - { at: "{volume}/citra-emu", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
 
   mandarine:
@@ -201,15 +207,17 @@ emulators:
     apps: [io.github.mandarine3ds.mandarine, io.github.ptyfyre.mandarine.neo]
     roots:
       - { at: "{volume}/Mandarine", has: [nand, sysdata] }
-      - { at: "{volume}/citra-emu", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
+    fresh: wait
 
   borked3ds:
     like: citra
     name: Borked3DS
     apps: [io.github.borked3ds.android]
     roots:
+      - { at: "{volume}/Borked3DS", has: [nand, sysdata] }
       - { at: "{data}", has: [nand, sysdata] }
+    fresh: wait
 
   dolphin:
     name: Dolphin
@@ -231,6 +239,14 @@ emulators:
       - { at: "{volume}/dolphin-mmjr", has: Config }
     fresh: create
 
+  cemu:
+    name: Cemu
+    apps: [info.cemu.cemu, info.cemu.cemu.debug]
+    layout: { wiiu: cemu }
+    roots:
+      - { at: "{data}", has: data/hash.txt }
+    fresh: wait
+
   ppsspp:
     name: PPSSPP
     apps: [org.ppsspp.ppsspp, org.ppsspp.ppssppgold, org.ppsspp.ppsspplegacy, org.ppsspp.ppssppduo]
@@ -244,7 +260,7 @@ emulators:
 
   aethersx2:
     name: AetherSX2 and NetherSX2
-    apps: [xyz.aethersx2.android, xyz.aethersx2.custom, xyz.aethersx2.tturnip]
+    apps: [xyz.aethersx2.android, xyz.aethersx2.custom, xyz.aethersx2.tturnip, xyz.aethersx2.cturnip]
     layout: { ps2: pcsx2_standalone }
     roots:
       - { at: "{data}", has: [PCSX2-Android.ini, memcards] }
@@ -295,6 +311,14 @@ emulators:
       folder: { section: MemoryCards, key: Directory, name: memcards }
     fresh: create
 
+  armsx1:
+    name: ARMSX1
+    apps: [com.nanodata.armsx]
+    layout: { psx: armsx1 }
+    roots:
+      - { at: "{data}", has: resources }
+    fresh: wait
+
   melonds:
     name: melonDS
     apps:
@@ -313,7 +337,6 @@ emulators:
   pizzaboy_ds:
     name: Pizza Boy Double Slice
     apps: [com.pizzaemulators.pbds]
-    checked: true
     layout: { nds: melonds }
     roots:
       - "{data}/save"
@@ -322,7 +345,6 @@ emulators:
   pizzaboy_c_pro:
     name: Pizza Boy C Pro
     apps: [it.dbtecno.pizzaboypro]
-    checked: false
     layout: { gb: mgba_standalone, gbc: mgba_standalone }
     roots:
       - "{data}/pizzaboy/save"
@@ -331,7 +353,6 @@ emulators:
   pizzaboy_a_pro:
     name: Pizza Boy A Pro
     apps: [it.dbtecno.pizzaboygbapro]
-    checked: false
     layout: { gba: mgba_standalone }
     roots:
       - "{data}/save"
@@ -340,11 +361,23 @@ emulators:
   pokedaisy:
     name: PokeDaisy
     apps: [com.pokedaisy.app]
-    layout: { gb: mgba_standalone, gbc: mgba_standalone, gba: mgba_standalone }
+    layout: { gb: mgba_standalone, gbc: mgba_standalone, gba: mgba_standalone, nds: melonds, n3ds: azahar }
     roots:
       - "{data}/saves"
       - "{volume}/PokeDaisy/saves"
     fresh: create
+    systems:
+      nds:
+        find: beside_rom
+        mirror: true
+        roots:
+          - "{data}/saves"
+          - "{volume}/PokeDaisy/saves"
+          - "{data}/roms"
+      n3ds:
+        roots:
+          - "{data}/n3ds"
+        keeps: ["sdmc/**/title/*/*/data/*.metadata"]
 
   eden:
     name: Eden
@@ -353,6 +386,7 @@ emulators:
       - dev.eden.eden_emulator.nightly
       - dev.legacy.eden_emulator
       - dev.legacy.eden_emulator.nightly
+      - dev.igawa6.edenduo
     layout: { switch: eden }
     roots:
       - { at: "{data}", has: nand }
@@ -382,10 +416,26 @@ emulators:
     apps: [org.vita3k.emulator, org.vita3k.emulator.ikhoeyZX, org.vita3kplus.emulator]
     layout: { psvita: vita3k }
     roots:
-      - { at: "{data}/VITA", has: ux0 }
       - { at: "{data}/vita", has: ux0 }
+      - { at: "{data}/VITA", has: ux0 }
       - { at: "{data}", has: ux0 }
-    fresh: create
+    fresh: wait
+
+  aps3e:
+    name: aPS3e
+    apps: [aenu.aps3e, aenu.aps3e.premium]
+    layout: { ps3: aps3e }
+    roots:
+      - { at: "{data}/aps3e/config", has: config.yml }
+    fresh: wait
+
+  armsx3:
+    name: ARMSX3
+    apps: [com.armsx3, com.armsx3.play]
+    layout: { ps3: armsx3 }
+    roots:
+      - { at: "{data}/config", has: dev_flash }
+    fresh: wait
 
   m64plus_fz:
     name: M64Plus FZ
@@ -398,6 +448,14 @@ emulators:
     roots:
       - { at: "{data}", has: GameData }
     fresh: wait
+
+  gopher64:
+    name: Gopher64
+    apps: [io.github.gopher64.gopher64]
+    layout: { n64: gopher64 }
+    roots:
+      - { at: "{data}/data", has: states }
+    fresh: create
 
   flycast:
     name: Flycast

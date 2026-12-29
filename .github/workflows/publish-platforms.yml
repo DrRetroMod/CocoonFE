@@ -33,10 +33,10 @@ jobs:
           if git fetch origin catalogue:refs/remotes/origin/catalogue; then
             git show origin/catalogue:android.json > published/android.json
             git show origin/catalogue:manifest.json > published/manifest.json
-            if git cat-file -e origin/catalogue:amber/save_rules.yaml 2>/dev/null; then
-              mkdir -p published/amber
-              git show origin/catalogue:amber/save_rules.yaml > published/amber/save_rules.yaml
-            fi
+            mkdir -p published/amber
+            for file in $(git ls-tree --name-only origin/catalogue amber/); do
+              git show "origin/catalogue:$file" > "published/$file"
+            done
           fi
 
       - name: Check
@@ -51,14 +51,16 @@ jobs:
       - name: Publish
         run: |
           version=$(python3 -c "import json; print(json.load(open('dist/manifest.json'))['version'])")
-          revision=$(python3 -c "import json; print(json.load(open('dist/manifest.json'))['amber']['save_rules'][0]['revision'])")
           message=""
           if ! cmp -s dist/android.json published/android.json; then
             message="Platforms $version"
           fi
-          if ! cmp -s dist/amber/save_rules.yaml published/amber/save_rules.yaml; then
-            if [ -n "$message" ]; then message="$message, save rules $revision"; else message="Save rules $revision"; fi
-          fi
+          while read -r file format revision; do
+            if ! cmp -s "dist/$file" "published/$file"; then
+              part="save rules format $format revision $revision"
+              if [ -n "$message" ]; then message="$message, $part"; else message="S${part#s}"; fi
+            fi
+          done < <(python3 -c "import json; [print(r['file'], r['format'], r['revision']) for r in json.load(open('dist/manifest.json'))['amber']['save_rules']]")
           if [ -z "$message" ]; then
             echo "Nothing new to publish." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -74,8 +76,8 @@ jobs:
           fi
           mkdir -p publish/amber
           cp dist/android.json dist/manifest.json publish/
-          cp dist/amber/save_rules.yaml publish/amber/
-          git -C publish add android.json manifest.json amber/save_rules.yaml
+          cp dist/amber/*.yaml publish/amber/
+          git -C publish add android.json manifest.json amber
           git -C publish commit -qm "$message"
           git -C publish push origin catalogue
           echo "Published: $message." | tee -a "$GITHUB_STEP_SUMMARY"

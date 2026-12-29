@@ -21,7 +21,7 @@ A path starts with `{volume}` or `{data}` and has no `..` in it.
 |---|---|
 | `name` | The emulator's name as players see it |
 | `apps` | Its Android packages. A package can be in one entry only |
-| `like` | The id of another entry, to copy its fields. `name`, `apps` and `checked` are not copied |
+| `like` | The id of another entry, to copy its fields. `name` and `apps` are not copied |
 | `layout` | Sigil's layout for each platform, `{ nds: melonds }`. The entry then covers those platforms only. `core` for RetroArch |
 | `find` | `folders`: use the first of `roots` that exists. This is the default. `beside_rom`: use the folder the game is in. `retroarch`: read `retroarch.cfg` |
 | `roots` | Folders to look in, best first. A path, or `{ at: path, has: name }` |
@@ -32,13 +32,11 @@ A path starts with `{volume}` or `{data}` and has no `..` in it.
 | `settle` | Seconds, 1 to 30. A save written this soon before the player left is uploaded later |
 | `heartbeat` | Files the emulator rewrites in every session |
 | `keeps` | Files a download never deletes. `*` is part of a name, `**` is any folders |
+| `systems` | For a platform in `layout`, its own `find`, `roots`, `mirror`, `fresh`, `pick` or `keeps`. A field left out is the entry's |
 | `settings` | The emulator's settings file |
 | `profile` | `{ file, section, key }`: where the emulator notes its active user |
 | `config` | RetroArch only. Where `retroarch.cfg` may be |
 | `cores` | RetroArch only |
-| `checked` | `true` once someone has watched the emulator load a save Amber downloaded. Say the device, emulator version and date in the commit |
-
-An entry without `checked: true` syncs only for players who turn on "Sync unchecked emulators".
 
 ## Examples
 
@@ -48,7 +46,6 @@ An entry without `checked: true` syncs only for players who turn on "Sync unchec
 pizzaboy_ds:
   name: Pizza Boy Double Slice
   apps: [com.pizzaemulators.pbds]
-  checked: true
   layout: { nds: melonds }
   roots:
     - "{data}/save"
@@ -86,6 +83,25 @@ melonds:
 
 melonDS saves next to the game file, or in its own folder, and no setting Amber can read says which. `mirror: true` keeps both copies the same, so the emulator finds the save either way.
 
+### A different folder for some systems
+
+```yaml
+pokedaisy:
+  layout: { gba: mgba_standalone, nds: melonds, n3ds: azahar }
+  roots:
+    - "{data}/saves"
+  fresh: create
+  systems:
+    nds:
+      find: beside_rom
+      mirror: true
+    n3ds:
+      roots:
+        - "{data}/n3ds"
+```
+
+PokeDaisy keeps Game Boy Advance saves in `{data}/saves`. It looks for a DS save next to the game first and in `{data}/saves` after that, so `nds` changes `find` and `mirror` and still uses the entry's `roots`. 3DS saves are in a folder of their own, so `n3ds` has other `roots`. `fresh: create` counts for all three.
+
 ### Copying an entry
 
 ```yaml
@@ -93,7 +109,6 @@ thread3d:
   like: azahar
   name: Thread3D
   apps: [org.thread3d.app]
-  checked: true
   roots:
     - { at: "{volume}/Thread3D", has: [nand, sysdata] }
     - { at: "{data}", has: [nand, sysdata] }
