@@ -12,7 +12,7 @@ import subprocess
 from platforms import ROOT, TOOLS
 
 # The rules files published with the catalogue, one per format, relative to the repository root.
-FILES = ["amber/save_rules.yaml", "amber/save_rules_1.yaml"]
+FILES = ["amber/save_rules.yaml"]
 
 FORMATS = {1, 2}
 MAX_CHARS = 256 * 1024

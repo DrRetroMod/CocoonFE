@@ -2,8 +2,6 @@
 
 `save_rules.yaml` tells Amber where each emulator keeps its saves. Run `python3 tools/check.py` before opening a pull request. A merged change reaches Cocoon in about a day.
 
-`save_rules_1.yaml` is the same list for Cocoon 3.2 RC1 to RC3, which cannot read `systems`. Leave it as it is.
-
 Every value is text. Put paths in quotes.
 
 ## Paths
